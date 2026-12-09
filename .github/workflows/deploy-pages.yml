@@ -27,7 +27,12 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+            channel: master
+
+      - name: Configure Flutter
+        run: |
+            flutter config --enable-web
+            flutter config --enable-native-assets
 
       - name: Install dependencies
         run: flutter pub get
